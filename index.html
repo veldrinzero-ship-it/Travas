@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRAVAS WEB PANEL V7 | DENIS EDITION</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: '#0f172a',
+                        merah: '#dc2626',
+                        oren: '#ea580c',
+                    },
+                    fontFamily: {
+                        poppins: ['Poppins', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto { content-visibility: auto; }
+            .glow { text-shadow: 0 0 10px #dc2626; }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-dark to-gray-900 text-white font-poppins min-h-screen">
+
+    <!-- HEADER -->
+    <div class="container mx-auto px-4 py-6">
+        <div class="text-center mb-10">
+            <h1 class="text-[clamp(2rem,5vw,4rem)] font-extrabold text-merah glow">💀 TRAVAS WEB PANEL V7 💀</h1>
+            <p class="text-oren text-lg">CREATED BY DENIS | GOD MODE ACTIVATED</p>
+        </div>
+
+        <!-- BAGIAN LOGIN / PAIRING -->
+        <div id="loginSection" class="max-w-md mx-auto bg-gray-800/50 backdrop-blur-lg p-8 rounded-2xl shadow-2xl border border-merah/20 mb-10">
+            <h2 class="text-2xl font-bold text-center mb-5 text-oren"><i class="fa fa-whatsapp"></i> MANAGE SENDER</h2>
+            <div class="mb-4">
+                <label class="block text-sm mb-2">Masukkan Nomor Bot (628xxx)</label>
+                <input type="text" id="nomorBot" placeholder="Contoh: 628123456789" class="w-full px-4 py-3 rounded-lg bg-gray-900 border border-gray-700 focus:border-merah outline-none transition">
+            </div>
+            <button onclick="getPairingCode()" class="w-full bg-merah hover:bg-red-700 py-3 rounded-lg font-bold transition-all hover:scale-105">
+                🔑 DAPATKAN PAIRING CODE
+            </button>
+            
+            <div id="codeBox" class="mt-5 hidden">
+                <label class="block text-sm mb-2">Pairing Code Kamu:</label>
+                <div class="p-4 bg-black/50 rounded-lg text-center text-2xl font-mono font-bold text-green-500" id="kodeHasil">LOADING...</div>
+                <p class="text-xs text-center mt-2 text-gray-400">Masukkan kode ini ke WA -> Perangkat Tertaut</p>
+            </div>
+            <div id="statusKonek" class="mt-3 text-center text-yellow-500 hidden">⏳ Menunggu Koneksi...</div>
+        </div>
+
+        <!-- DASHBOARD UTAMA (MUNCUL SETELAH LOGIN) -->
+        <div id="dashboard" class="hidden max-w-2xl mx-auto bg-gray-800/50 backdrop-blur-lg p-8 rounded-2xl shadow-2xl border border-oren/20">
+            <h2 class="text-2xl font-bold text-center mb-8 text-oren glow">🔥 DASHBOARD PENGHANCURAN 🔥</h2>
+            
+            <!-- FORM TARGET -->
+            <div class="grid md:grid-cols-2 gap-6 mb-6">
+                <div>
+                    <label class="block text-sm mb-2">📱 Nomor Target (628xxx)</label>
+                    <input type="text" id="targetNomor" placeholder="628xxxxxxxxxx" class="w-full px-4 py-3 rounded-lg bg-gray-900 border border-gray-700 focus:border-oren outline-none">
+                </div>
+                <div>
+                    <label class="block text-sm mb-2">🔢 Jumlah Kirim</label>
+                    <input type="number" id="jumlahKirim" value="1" min="1" max="9999" class="w-full px-4 py-3 rounded-lg bg-gray-900 border border-gray-700 focus:border-oren outline-none">
+                </div>
+            </div>
+
+            <!-- PILIH FITUR BUG -->
+            <div class="mb-6">
+                <label class="block text-sm mb-2">💀 Pilih Jenis Bug</label>
+                <select id="pilihBug" class="w-full px-4 py-3 rounded-lg bg-gray-900 border border-gray-700 focus:border-merah outline-none">
+                    <optgroup label="💥 KILLER BUG">
+                        <option value="bug1">BUG 1 - CRASH WA LANGSUNG</option>
+                        <option value="bug2">BUG 2 - DELAY PERMANEN 99999x</option>
+                        <option value="bug3">BUG 3 - KUNCI PESAN GAGAL</option>
+                        <option value="bug100">BUG 100 - MATIKAN KONEKSI</option>
+                        <option value="bug250">BUG 250 - RUSAK TAMPILAN</option>
+                        <option value="bug500" selected>BUG 500 - FORCE CLOSE PALING GANAS</option>
+                        <option value="bug750">BUG 750 - HAPUS CHAT OTOMATIS</option>
+                        <option value="bug999">BUG 999 - NUKIR HP</option>
+                        <option value="bug1000">BUG 1000 - DEATH NOTE • PERMANEN</option>
+                    </optgroup>
+                    <optgroup label="⚡ ALL BUG">
+                        <option value="allbug">⚡ KIRIM SEMUA 1000 BUG SEKALIGUS</option>
+                    </optgroup>
+                </select>
+            </div>
+
+            <!-- TOMBOL KIRIM -->
+            <button onclick="kirimBug()" class="w-full bg-gradient-to-r from-merah to-oren py-4 rounded-lg font-bold text-xl hover:scale-[1.02] transition-all shadow-lg shadow-merah/30">
+                🚀 S E N D • B U G
+            </button>
+
+            <!-- STATUS HASIL -->
+            <div id="hasilStatus" class="mt-6 p-4 rounded-lg text-center font-bold hidden"></div>
+        </div>
+    </div>
+
+    <script>
+        // Cek koneksi tiap 3 detik
+        setInterval(() => {
+            fetch('/status')
+            .then(res => res.json())
+            .then(data => {
+                if(data.connected) {
+                    document.getElementById('loginSection').classList.add('hidden');
+                    document.getElementById('dashboard').classList.remove('hidden');
+                }
+            });
+        }, 3000);
+
+        // Minta Pairing Code ke Server
+        function getPairingCode() {
+            const nomor = document.getElementById('nomorBot').value;
+            if(!nomor) return alert("Isi Nomor Dulu!");
+            
+            document.getElementById('codeBox').classList.remove('hidden');
+            document.getElementById('kodeHasil').innerText = "MEMUAT...";
+            document.getElementById('statusKonek').classList.remove('hidden');
+
+            fetch(`/getcode?number=${nomor}`)
+            .then(res => res.json())
+            .then(data => {
+                if(data.status === "success") {
+                    document.getElementById('kodeHasil').innerText = data.code;
+                } else {
+                    document.getElementById('kodeHasil').innerText = "GAGAL!";
+                }
+            });
+        }
+
+        // Kirim Bug ke Target
+        function kirimBug() {
+            const target = document.getElementById('targetNomor').value;
+            const fitur = document.getElementById('pilihBug').value;
+            const jumlah = document.getElementById('jumlahKirim').value;
+            const statusBox = document.getElementById('hasilStatus');
+
+            if(!target) return alert("Isi Nomor Target!");
+            
+            statusBox.classList.remove('hidden', 'bg-green-600', 'bg-red-600', 'text-white');
+            statusBox.classList.add('bg-yellow-600', 'text-black');
+            statusBox.innerText = "🔄 MEMPROSES PENGHANCURAN...";
+
+            fetch(`/sendbug?target=${target}&fitur=${fitur}&jumlah=${jumlah}`)
+            .then(res => res.json())
+            .then(data => {
+                if(data.status === "success") {
+                    statusBox.classList.remove('bg-yellow-600');
+                    statusBox.classList.add('bg-green-600');
+                    statusBox.innerText = data.msg;
+                } else {
+                    statusBox.classList.remove('bg-yellow-600');
+                    statusBox.classList.add('bg-red-600');
+                    statusBox.innerText = data.msg;
+                }
+            });
+        }
+    </script>
+</body>
+</html>
+

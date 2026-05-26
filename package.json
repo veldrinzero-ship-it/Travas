@@ -1,0 +1,15 @@
+{
+  "name": "travas-web-panel",
+  "version": "1.0.0",
+  "description": "Website Bug WA Travas - Buatan Denis",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@whiskeysockets/baileys": "^6.7.9",
+    "express": "^4.19.2",
+    "pino": "^8.16.2"
+  }
+}
+
